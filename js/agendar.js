@@ -911,7 +911,7 @@ async function buscarHorarios(data) {
 
         dados.append(
             "procedimentos",
-            JSON.stringify(procedimentosSelecionados)
+            procedimentosSelecionados.join(", ")
         );
 
         const resposta = await fetch("buscar_horarios.php", {
