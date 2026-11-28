@@ -2107,3 +2107,102 @@ border:1px solid #ccc;
     padding: 10px 3px;
   }
 }
+
+
+/* =========================================
+   HORÁRIOS EM LINHA HORIZONTAL
+========================================= */
+
+.horarios-modal {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 10px;
+    width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 10px 2px 14px;
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    cursor: grab;
+}
+
+.horarios-modal::-webkit-scrollbar {
+    display: none;
+}
+
+.horarios-modal .horario-opcao {
+    flex: 0 0 auto;
+    white-space: nowrap;
+}
+
+/* =========================================
+   RESUMO DO HORÁRIO
+========================================= */
+
+.resumo-horario-selecionado {
+    margin-top: 20px;
+    padding: 18px;
+    background: #f7f7f3;
+    border: 1px solid #e5e5dc;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.resumo-horario-titulo {
+    color: #6B6E55;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.resumo-horario-selecionado > strong {
+    color: #333;
+    font-size: 16px;
+}
+
+.resumo-horario-detalhes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.resumo-horario-detalhes span,
+.resumo-horario-procedimento {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    color: #555;
+    font-size: 14px;
+}
+
+.resumo-horario-detalhes i,
+.resumo-horario-procedimento i {
+    color: #6B6E55;
+}
+
+.resumo-horario-procedimento {
+    padding-top: 10px;
+    border-top: 1px solid #e5e5dc;
+}
+
+/* =========================================
+   BOTÃO CONTINUAR
+========================================= */
+
+#btnContinuarHorario:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+@media (max-width: 480px) {
+    .resumo-horario-selecionado {
+        padding: 15px;
+    }
+
+    .resumo-horario-detalhes {
+        gap: 10px;
+    }
+}

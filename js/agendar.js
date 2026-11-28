@@ -486,6 +486,7 @@ function abrirModalHorario() {
     dataSelecionada = "";
 
     horarioSelecionado = "";
+    ocultarResumoHorario();
 
     gerarDias();
 
@@ -874,6 +875,48 @@ function selecionarMesCalendario(mes, ano) {
    9. BUSCAR HORÁRIOS DISPONÍVEIS
 ========================================================= */
 
+function ocultarResumoHorario() {
+
+    const resumo = document.getElementById("resumoHorarioSelecionado");
+    const botao = document.getElementById("btnContinuarHorario");
+
+    if (resumo) {
+        resumo.style.display = "none";
+    }
+
+    if (botao) {
+        botao.disabled = true;
+    }
+
+}
+
+
+function mostrarResumoHorario(horario) {
+
+    const resumo = document.getElementById("resumoHorarioSelecionado");
+    const botao = document.getElementById("btnContinuarHorario");
+
+    const nome = document.getElementById("nome").value.trim();
+
+    const data = new Date(`${dataSelecionada}T12:00:00`);
+
+    document.getElementById("resumoHorarioNome").textContent = nome;
+
+    document.getElementById("resumoHorarioData").textContent =
+        data.toLocaleDateString("pt-BR");
+
+    document.getElementById("resumoHorarioHora").textContent = horario;
+
+    document.getElementById("resumoHorarioProcedimentos").textContent =
+        procedimentosSelecionados.join(", ");
+
+    resumo.style.display = "flex";
+
+    botao.disabled = false;
+
+}
+
+
 async function buscarHorarios(data) {
 
     const container = document.querySelector(".horarios-modal");
@@ -891,6 +934,8 @@ async function buscarHorarios(data) {
     }
 
     horarioSelecionado = "";
+
+    ocultarResumoHorario();
 
     try {
 
@@ -959,6 +1004,7 @@ async function buscarHorarios(data) {
                 botao.classList.add("ativo");
 
                 horarioSelecionado = horario;
+                mostrarResumoHorario(horario);
 
                 if (status) {
                     status.textContent = "";
