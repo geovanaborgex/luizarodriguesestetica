@@ -1803,3 +1803,124 @@ border:1px solid #ccc;
     padding: 12px;
   }
 }
+
+
+/* Botão do mês e ano */
+.btn-mes-calendario {
+    background: transparent;
+    border: none;
+    color: #575945;
+    font-family: inherit;
+    font-size: 17px;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 8px 12px;
+    border-radius: 10px;
+    transition: background .2s;
+}
+
+.btn-mes-calendario:hover {
+    background: rgba(107, 110, 85, 0.10);
+}
+
+.btn-mes-calendario i {
+    font-size: 11px;
+    transition: transform .2s;
+}
+
+.btn-mes-calendario.aberto i {
+    transform: rotate(180deg);
+}
+
+/* Caixa seletora */
+.seletor-mes-calendario {
+    background: #fff;
+    border: 1px solid #e5e5dc;
+    border-radius: 16px;
+    padding: 16px;
+    margin: 10px auto 16px;
+    max-width: 320px;
+    box-shadow: 0 8px 25px rgba(0,0,0,.08);
+    animation: aparecerSeletor .2s ease;
+}
+
+@keyframes aparecerSeletor {
+    from {
+        opacity: 0;
+        transform: translateY(-5px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.seletor-ano {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+    color: #575945;
+}
+
+.seletor-ano strong {
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.seletor-ano button {
+    border: none;
+    background: #f1f3ea;
+    color: #575945;
+    border-radius: 8px;
+    width: 32px;
+    height: 32px;
+    font-size: 20px;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.seletor-ano button:hover {
+    background: #6b6e55;
+    color: #fff;
+}
+
+.grade-meses {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+}
+
+.grade-meses button {
+    border: 1px solid #e7e7df;
+    background: #fafaf7;
+    color: #555;
+    padding: 10px 5px;
+    border-radius: 9px;
+    font-family: inherit;
+    font-size: 13px;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.grade-meses button:hover {
+    background: #e9eadf;
+    border-color: #6b6e55;
+    color: #575945;
+}
+
+.grade-meses button.ativo {
+    background: #6b6e55;
+    color: #fff;
+    border-color: #6b6e55;
+    font-weight: 700;
+}
+
+.grade-meses button:disabled {
+    opacity: .35;
+    cursor: not-allowed;
+}

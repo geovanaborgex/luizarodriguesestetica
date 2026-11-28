@@ -217,11 +217,25 @@
       <h2>Escolha seu horário:</h2>
 
       <div class="calendario-topo">
-        <button type="button" onclick="voltarDias()">‹</button>
+        <button type="button" onclick="voltarDias()" aria-label="Dias anteriores">‹</button>
 
-        <h3 id="mesAtual"></h3>
+        <button type="button" id="btnMesAtual" class="btn-mes-calendario" onclick="abrirSeletorMes()">
+          <span id="mesAtual"></span>
+          <i class="fa-solid fa-chevron-down"></i>
+        </button>
 
-        <button type="button" onclick="avancarDias()">›</button>
+        <button type="button" onclick="avancarDias()" aria-label="Próximos dias">›</button>
+      </div>
+
+      <!-- Seletor de mês -->
+      <div id="seletorMesCalendario" class="seletor-mes-calendario" style="display:none;">
+        <div class="seletor-ano">
+          <button type="button" onclick="alterarAnoSeletor(-1)">‹</button>
+          <strong id="anoSeletor"></strong>
+          <button type="button" onclick="alterarAnoSeletor(1)">›</button>
+        </div>
+
+        <div class="grade-meses" id="gradeMeses"></div>
       </div>
 
       <div class="dias-modal" id="diasModal"></div>
@@ -762,7 +776,24 @@ function fecharModalHorario() {
   document.getElementById("modalHorario").style.display = "none";
 }
 
+
 let inicioCalendario = 0;
+
+const nomesMesesCalendario = [
+  "Janeiro", "Fevereiro", "Março",
+  "Abril", "Maio", "Junho",
+  "Julho", "Agosto", "Setembro",
+  "Outubro", "Novembro", "Dezembro"
+];
+
+const nomesMesesCurtos = [
+  "Jan", "Fev", "Mar",
+  "Abr", "Mai", "Jun",
+  "Jul", "Ago", "Set",
+  "Out", "Nov", "Dez"
+];
+
+let anoSeletorMes = new Date().getFullYear();
 
 function gerarDias() {
   const container = document.getElementById("diasModal");
@@ -771,18 +802,17 @@ function gerarDias() {
   container.innerHTML = "";
 
   const diasSemana = ["Dom", "Seg", "Ter", "Qua", "Qui", "Sex", "Sáb"];
-  const meses = [
-    "Janeiro", "Fevereiro", "Março", "Abril", "Maio", "Junho",
-    "Julho", "Agosto", "Setembro", "Outubro", "Novembro", "Dezembro"
-  ];
 
   const hoje = new Date();
+  hoje.setHours(0, 0, 0, 0);
+
   const diasVisiveis = [];
 
   let i = inicioCalendario + 1;
 
   while (diasVisiveis.length < 7) {
     const data = new Date();
+    data.setHours(0, 0, 0, 0);
     data.setDate(hoje.getDate() + i);
 
     diasVisiveis.push(data);
@@ -790,19 +820,16 @@ function gerarDias() {
   }
 
   mesAtual.innerText =
-    `${meses[diasVisiveis[0].getMonth()]} ${diasVisiveis[0].getFullYear()}`;
+    `${nomesMesesCalendario[diasVisiveis[0].getMonth()]} ${diasVisiveis[0].getFullYear()}`;
 
   diasVisiveis.forEach(data => {
     const botao = document.createElement("button");
     const ehDomingo = data.getDay() === 0;
 
-
     botao.innerHTML = `
       ${diasSemana[data.getDay()]}<br>
       <strong>${data.getDate()}</strong>
     `;
-
-
 
     if (ehDomingo) {
       botao.classList.add("domingo");
@@ -822,16 +849,146 @@ function gerarDias() {
     }
 
     container.appendChild(botao);
+
+    // Seleciona automaticamente o primeiro dia disponível
     if (diasVisiveis.indexOf(data) === 0 && !ehDomingo) {
+      botao.classList.add("ativo");
 
-        botao.classList.add("ativo");
+      dataSelecionada = formatarDataLocal(data);
+      horarioSelecionado = "";
 
-        dataSelecionada = formatarDataLocal(data);
-
-        buscarHorarios(dataSelecionada);
-
-        }
+      buscarHorarios(dataSelecionada);
+    }
   });
+}
+
+/* ABRIR / FECHAR SELETOR DE MÊS */
+function abrirSeletorMes() {
+  const seletor = document.getElementById("seletorMesCalendario");
+  const botao = document.getElementById("btnMesAtual");
+
+  const estaAberto = seletor.style.display !== "none";
+
+  if (estaAberto) {
+    seletor.style.display = "none";
+    botao.classList.remove("aberto");
+    return;
+  }
+
+  const textoMes = document.getElementById("mesAtual").innerText;
+  const partes = textoMes.split(" ");
+
+  const mesEncontrado = nomesMesesCalendario.indexOf(partes[0]);
+
+  if (mesEncontrado !== -1) {
+    anoSeletorMes = Number(partes[1]);
+  }
+
+  renderizarSeletorMes();
+
+  seletor.style.display = "block";
+  botao.classList.add("aberto");
+}
+
+/* RENDERIZAR OS 12 MESES */
+function renderizarSeletorMes() {
+  const ano = document.getElementById("anoSeletor");
+  const grade = document.getElementById("gradeMeses");
+
+  ano.textContent = anoSeletorMes;
+  grade.innerHTML = "";
+
+  const hoje = new Date();
+  const anoAtual = hoje.getFullYear();
+  const mesAtual = hoje.getMonth();
+
+  const textoMesAtual =
+    document.getElementById("mesAtual").innerText.split(" ");
+
+  const mesCalendarioAtual =
+    nomesMesesCalendario.indexOf(textoMesAtual[0]);
+
+  const anoCalendarioAtual = Number(textoMesAtual[1]);
+
+  nomesMesesCurtos.forEach((nome, indice) => {
+    const botao = document.createElement("button");
+
+    botao.type = "button";
+    botao.textContent = nome;
+
+    // Impede selecionar meses anteriores ao atual
+    if (
+      anoSeletorMes < anoAtual ||
+      (anoSeletorMes === anoAtual && indice < mesAtual)
+    ) {
+      botao.disabled = true;
+    }
+
+    // Destaca o mês atualmente exibido
+    if (
+      indice === mesCalendarioAtual &&
+      anoSeletorMes === anoCalendarioAtual
+    ) {
+      botao.classList.add("ativo");
+    }
+
+    botao.onclick = () => {
+      selecionarMesCalendario(indice, anoSeletorMes);
+    };
+
+    grade.appendChild(botao);
+  });
+}
+
+/* TROCAR O ANO */
+function alterarAnoSeletor(diferenca) {
+  const hoje = new Date();
+  const anoMinimo = hoje.getFullYear();
+
+  const novoAno = anoSeletorMes + diferenca;
+
+  if (novoAno < anoMinimo) return;
+
+  anoSeletorMes = novoAno;
+  renderizarSeletorMes();
+}
+
+/* IR DIRETO PARA O MÊS ESCOLHIDO */
+function selecionarMesCalendario(mes, ano) {
+  const hoje = new Date();
+  hoje.setHours(0, 0, 0, 0);
+
+  const primeiroDiaMes = new Date(ano, mes, 1);
+primeiroDiaMes.setHours(0, 0, 0, 0);
+
+// Se estiver no mês atual, começa a partir de amanhã
+const amanha = new Date(hoje);
+amanha.setDate(hoje.getDate() + 1);
+
+const dataInicial = primeiroDiaMes < amanha
+  ? amanha
+  : primeiroDiaMes;
+
+const diferencaDias = Math.round(
+  (dataInicial - hoje) / (1000 * 60 * 60 * 24)
+);
+
+// Compatibilidade com a lógica atual de gerarDias()
+inicioCalendario = diferencaDias - 1;
+
+  // Ajuste compatível com o funcionamento atual do calendário
+  inicioCalendario = diferencaDias - 1;
+
+  // Fecha o seletor
+  document.getElementById("seletorMesCalendario").style.display = "none";
+  document.getElementById("btnMesAtual").classList.remove("aberto");
+
+  // Limpa seleção de horário anterior
+  dataSelecionada = "";
+  horarioSelecionado = "";
+
+  // Atualiza a visualização
+  gerarDias();
 }
 
 function formatarDataLocal(data) {
