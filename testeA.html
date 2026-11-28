@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pré-visualização | Modal de Agendamento</title>
+
+  <!-- Usa o mesmo CSS do projeto. Salve este arquivo na pasta principal,
+       ao lado da pasta css. -->
+  <link rel="stylesheet" href="css/style.css">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+    /* ESTILOS APENAS DESTA PÁGINA DE TESTE */
+
+    body.pagina-teste {
+        margin: 0;
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        padding: 24px;
+        box-sizing: border-box;
+        background: #f5f4f0;
+        font-family: 'Manrope', sans-serif;
+        color: #454638;
+    }
+
+    .teste-intro {
+        width: min(560px, 100%);
+        text-align: center;
+        padding: 38px 28px;
+        background: #fff;
+        border: 1px solid rgba(201,168,106,.25);
+        border-radius: 24px;
+        box-shadow: 0 12px 35px rgba(0,0,0,.06);
+    }
+
+    .teste-intro .marca {
+        color: #6B6E55;
+        font-size: 12px;
+        font-weight: 800;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        margin-bottom: 12px;
+    }
+
+    .teste-intro h1 {
+        color: #555844;
+        font-size: clamp(24px, 4vw, 32px);
+        margin: 0 0 10px;
+    }
+
+    .teste-intro p {
+        color: #77786d;
+        line-height: 1.7;
+        margin: 0 auto 24px;
+        max-width: 430px;
+    }
+
+    .abrir-teste {
+        border: 0;
+        border-radius: 999px;
+        padding: 14px 26px;
+        background: #6B6E55;
+        color: #fff;
+        font: 700 14px 'Manrope', sans-serif;
+        cursor: pointer;
+        transition: .2s;
+    }
+
+    .abrir-teste:hover {
+        background: #575945;
+        transform: translateY(-2px);
+    }
+
+    .nota-teste {
+        display: block;
+        margin-top: 18px;
+        color: #99998f;
+        font-size: 12px;
+    }
+
+    /* CALENDÁRIO SEMANAL */
+
+    .calendario-topo {
+        display: grid;
+        grid-template-columns: 40px minmax(0, 1fr) 40px;
+        align-items: center;
+        width: 100%;
+        gap: 8px;
+    }
+
+    .calendario-topo .mes-seletor {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 9px;
+        justify-self: center;
+        width: 100%;
+        margin: 0;
+        padding: 8px 0;
+        border: none !important;
+        border-radius: 0 !important;
+        background: transparent !important;
+        box-shadow: none !important;
+        outline: none;
+        color: #575945;
+        font-family: 'Manrope', sans-serif;
+        font-size: 18px;
+        font-weight: 800;
+        text-align: center;
+        cursor: pointer;
+        white-space: nowrap;
+    }
+
+    .calendario-topo .mes-seletor:focus,
+    .calendario-topo .mes-seletor:active {
+        background: transparent !important;
+        box-shadow: none !important;
+        outline: none;
+    }
+
+    .calendario-topo button:first-child {
+        justify-self: start;
+    }
+
+    .calendario-topo button:last-child {
+        justify-self: end;
+    }
+
+    .mes-seletor i {
+        font-size: 12px;
+        color: #a18a5c;
+    }
+
+    .calendario-semana {
+        display: grid;
+        grid-template-columns: repeat(7, minmax(0, 1fr));
+        gap: 8px;
+        margin-bottom: 10px;
+        text-align: center;
+    }
+
+    .calendario-semana span {
+        color: #929285;
+        font-size: 12px;
+        font-weight: 700;
+    }
+
+    .dias-modal.grade-mensal {
+        display: grid !important;
+        grid-template-columns: repeat(7, minmax(0, 1fr));
+        gap: 8px !important;
+        margin-bottom: 24px;
+    }
+
+    .dias-modal.grade-mensal button {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-width: 0;
+        min-height: 52px;
+        height: auto !important;
+        border: 1px solid #eeeee8;
+        border-radius: 12px;
+        background: #fff;
+        color: #555844;
+        font-family: 'Manrope', sans-serif;
+        font-size: 15px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: .2s;
+    }
+
+    .dias-modal.grade-mensal button:hover:not(:disabled) {
+        border-color: #6B6E55;
+        background: #f6f6f1;
+    }
+
+    .dias-modal.grade-mensal button.ativo {
+        border-color: #6B6E55;
+        background: #6B6E55;
+        color: #fff;
+    }
+
+    .dias-modal.grade-mensal button.hoje:not(.ativo) {
+        border-color: #c9a86a;
+        color: #8d7547;
+    }
+
+    .dias-modal.grade-mensal button:disabled {
+        opacity: .3;
+        cursor: not-allowed;
+    }
+
+    /* SELETOR DE MÊS */
+
+    .modal-conteudo {
+        position: relative;
+    }
+
+    .seletor-mes-overlay {
+        display: none;
+        position: absolute;
+        inset: 0;
+        z-index: 30;
+        justify-content: center;
+        align-items: center;
+        padding: 20px;
+        background: rgba(35, 36, 29, .35);
+        border-radius: inherit;
+    }
+
+    .seletor-mes-overlay.aberto {
+        display: flex;
+    }
+
+    .seletor-mes-box {
+        width: min(320px, 100%);
+        padding: 22px;
+        border-radius: 18px;
+        background: #fff;
+        box-shadow: 0 15px 45px rgba(0,0,0,.15);
+    }
+
+    .seletor-mes-topo {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 20px;
+    }
+
+    .seletor-mes-topo strong {
+        color: #575945;
+        font-size: 20px;
+        font-weight: 800;
+    }
+
+    .seletor-mes-topo button {
+        width: 34px;
+        height: 34px;
+        border: none;
+        border-radius: 50%;
+        background: #f3f2ed;
+        color: #6B6E55;
+        cursor: pointer;
+    }
+
+    .lista-meses {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 9px;
+    }
+
+    .lista-meses button {
+        padding: 11px 5px;
+        border: 1px solid #eeeee8;
+        border-radius: 10px;
+        background: #fff;
+        color: #626454;
+        font-family: 'Manrope', sans-serif;
+        font-size: 12px;
+        font-weight: 700;
+        cursor: pointer;
+    }
+
+    .lista-meses button.selecionado {
+        background: #6B6E55;
+        color: #fff;
+        border-color: #6B6E55;
+    }
+
+    /* RESPONSIVIDADE */
+
+    @media (max-width: 600px) {
+        .calendario-semana {
+            gap: 4px;
+            font-size: 10px;
+        }
+
+        .dias-modal.grade-mensal {
+            gap: 5px !important;
+        }
+
+        .dias-modal.grade-mensal button {
+            min-height: 44px;
+            font-size: 13px;
+        }
+
+        .calendario-topo .mes-seletor {
+            font-size: 16px;
+        }
+    }
+
+    .calendario-topo .mes-seletor:hover,
+.calendario-topo .mes-seletor:focus,
+.calendario-topo .mes-seletor:active {
+    background: transparent !important;
+    background-color: transparent !important;
+    color: #575945 !important;
+    border: none !important;
+    box-shadow: none !important;
+    outline: none !important;
+    transform: none !important;
+}
+.calendario-topo .mes-seletor:hover i {
+    color: #a18a5c !important;
+}
+</style>
+
+</head>
+
+<body class="pagina-teste">
+
+  <main class="teste-intro">
+    <div class="marca">Luiza Rodrigues · Beleza e Estética</div>
+    <h1>Pré-visualização do agendamento</h1>
+    <p>Esta é uma página de teste para visualizar o modal com dados fictícios. Nenhum agendamento será enviado e nenhum PHP será executado.</p>
+    <button class="abrir-teste" type="button" onclick="abrirModalTeste()">
+      <i class="fa-regular fa-calendar"></i> Visualizar modal
+    </button>
+    <small class="nota-teste">Página independente · Não altera o site publicado</small>
+  </main>
+
+  <div class="modal-horario" id="modalTeste" aria-hidden="true">
+    <div class="modal-conteudo" role="dialog" aria-modal="true" aria-labelledby="tituloModalTeste">
+      <button class="fechar-modal" type="button" onclick="fecharModalTeste()" aria-label="Fechar">&times;</button>
+
+      <h2 id="tituloModalTeste">Escolha seu horário</h2>
+
+      <div class="calendario-topo">
+  <button type="button" onclick="mudarSemana(-1)" aria-label="Semana anterior">
+    <i class="fa-solid fa-chevron-left"></i>
+  </button>
+
+  <button type="button" class="mes-seletor" onclick="abrirSeletorMes()" id="mesAtual">
+    Janeiro 2027
+    <i class="fa-solid fa-chevron-down"></i>
+  </button>
+
+  <button type="button" onclick="mudarSemana(1)" aria-label="Próxima semana">
+    <i class="fa-solid fa-chevron-right"></i>
+  </button>
+</div>
+
+<div class="calendario-semana">
+  <span>Seg</span>
+  <span>Ter</span>
+  <span>Qua</span>
+  <span>Qui</span>
+  <span>Sex</span>
+  <span>Sáb</span>
+  <span>Dom</span>
+</div>
+
+<div class="dias-modal grade-mensal" id="diasModal"></div>
+
+<!-- Seletor de mês -->
+<div class="seletor-mes-overlay" id="seletorMesOverlay" onclick="fecharSeletorMes(event)">
+  <div class="seletor-mes-box" onclick="event.stopPropagation()">
+
+    <div class="seletor-mes-topo">
+      <button type="button" onclick="mudarAno(-1)">
+        <i class="fa-solid fa-chevron-left"></i>
+      </button>
+
+      <strong id="anoSeletor">2027</strong>
+
+      <button type="button" onclick="mudarAno(1)">
+        <i class="fa-solid fa-chevron-right"></i>
+      </button>
+    </div>
+
+    <div class="lista-meses" id="listaMeses">
+      <button type="button" data-mes="0">Janeiro</button>
+      <button type="button" data-mes="1">Fevereiro</button>
+      <button type="button" data-mes="2">Março</button>
+      <button type="button" data-mes="3">Abril</button>
+      <button type="button" data-mes="4">Maio</button>
+      <button type="button" data-mes="5">Junho</button>
+      <button type="button" data-mes="6">Julho</button>
+      <button type="button" data-mes="7">Agosto</button>
+      <button type="button" data-mes="8">Setembro</button>
+      <button type="button" data-mes="9">Outubro</button>
+      <button type="button" data-mes="10">Novembro</button>
+      <button type="button" data-mes="11">Dezembro</button>
+    </div>
+
+  </div>
+</div>
+
+      <h3>Horários disponíveis</h3>
+      <div class="horarios-topo">
+        <div class="horarios-modal" id="horariosModal">
+          <button type="button" onclick="selecionarHorario(this)">08:00</button>
+          <button type="button" onclick="selecionarHorario(this)">09:00</button>
+          <button type="button" onclick="selecionarHorario(this)">10:00</button>
+          <button type="button" onclick="selecionarHorario(this)">13:00</button>
+          <button type="button" onclick="selecionarHorario(this)">14:00</button>
+          <button type="button" onclick="selecionarHorario(this)">15:00</button>
+          <button type="button" onclick="selecionarHorario(this)">16:00</button>
+        </div>
+      </div>
+
+      <div class="resumo-modal">
+        <p><strong>Procedimento:</strong> Design Simples</p>
+        <p><strong>Data:</strong> <span id="resumoData">Selecione um dia</span></p>
+        <p><strong>Horário:</strong> <span id="resumoHorario">Selecione um horário</span></p>
+        <p><strong>Valor:</strong> R$ 40,00</p>
+        <p><strong>Sinal de 20%:</strong> R$ 8,00</p>
+      </div>
+
+      <button class="btn-confirmar-horario" type="button" onclick="confirmarTeste()">
+        Confirmar horário
+      </button>
+      <p class="status-agendamento" id="statusTeste">Este é apenas um teste visual. Nenhum horário foi reservado.</p>
+    </div>
+  </div>
+<script>
+const modalTeste = document.getElementById('modalTeste');
+const mesAtualEl = document.getElementById('mesAtual');
+const diasModalEl = document.getElementById('diasModal');
+
+const resumoDataEl = document.getElementById('resumoData');
+const resumoHorarioEl = document.getElementById('resumoHorario');
+const statusTesteEl = document.getElementById('statusTeste');
+
+const seletorMesOverlay = document.getElementById('seletorMesOverlay');
+const anoSeletorEl = document.getElementById('anoSeletor');
+
+const hoje = new Date();
+hoje.setHours(0, 0, 0, 0);
+
+let dataEscolhida = null;
+let inicioSemana = new Date(hoje);
+let anoSeletor = hoje.getFullYear();
+
+const nomesMeses = [
+    'Janeiro', 'Fevereiro', 'Março',
+    'Abril', 'Maio', 'Junho',
+    'Julho', 'Agosto', 'Setembro',
+    'Outubro', 'Novembro', 'Dezembro'
+];
+
+function abrirModalTeste() {
+    modalTeste.style.display = 'flex';
+    modalTeste.setAttribute('aria-hidden', 'false');
+    gerarCalendario();
+}
+
+function fecharModalTeste() {
+    modalTeste.style.display = 'none';
+    modalTeste.setAttribute('aria-hidden', 'true');
+    fecharSeletorMes();
+}
+
+// Retorna a segunda-feira da semana da data informada
+function obterSegunda(data) {
+    const resultado = new Date(data);
+    const dia = resultado.getDay();
+    const diferenca = dia === 0 ? -6 : 1 - dia;
+
+    resultado.setDate(resultado.getDate() + diferenca);
+    resultado.setHours(0, 0, 0, 0);
+
+    return resultado;
+}
+
+// Atualiza o calendário semanal
+function gerarCalendario() {
+    const domingo = new Date(inicioSemana);
+    domingo.setDate(domingo.getDate() + 6);
+
+    const mesReferencia = dataEscolhida || inicioSemana;
+
+    mesAtualEl.innerHTML = `
+        ${nomesMeses[mesReferencia.getMonth()]} ${mesReferencia.getFullYear()}
+        <i class="fa-solid fa-chevron-down"></i>
+    `;
+
+    diasModalEl.innerHTML = '';
+
+    for (let i = 0; i < 7; i++) {
+        const data = new Date(inicioSemana);
+        data.setDate(inicioSemana.getDate() + i);
+
+        const botao = document.createElement('button');
+        botao.type = 'button';
+        botao.innerHTML = `<strong>${data.getDate()}</strong>`;
+
+        const passada = data < hoje;
+        const domingoDia = data.getDay() === 0;
+
+        if (passada || domingoDia) {
+            botao.disabled = true;
+        }
+
+        if (data.toDateString() === hoje.toDateString()) {
+            botao.classList.add('hoje');
+        }
+
+        if (dataEscolhida &&
+            data.toDateString() === dataEscolhida.toDateString()) {
+            botao.classList.add('ativo');
+        }
+
+        botao.addEventListener('click', () => selecionarDia(data));
+
+        diasModalEl.appendChild(botao);
+    }
+}
+
+// Avança ou volta uma semana
+function mudarSemana(direcao) {
+    inicioSemana.setDate(inicioSemana.getDate() + (7 * direcao));
+
+    const limite = obterSegunda(hoje);
+
+    if (inicioSemana < limite) {
+        inicioSemana = new Date(limite);
+    }
+
+    dataEscolhida = null;
+    resumoDataEl.textContent = 'Selecione um dia';
+    gerarCalendario();
+}
+
+// Seleciona o dia
+function selecionarDia(data) {
+    dataEscolhida = new Date(data);
+    gerarCalendario();
+
+    resumoDataEl.textContent = dataEscolhida.toLocaleDateString('pt-BR', {
+        weekday: 'long',
+        day: '2-digit',
+        month: 'long',
+        year: 'numeric'
+    });
+
+    statusTesteEl.style.display = 'none';
+}
+
+// Abre o seletor de mês
+function abrirSeletorMes() {
+    const referencia = dataEscolhida || inicioSemana;
+
+    anoSeletor = referencia.getFullYear();
+    atualizarSeletorMes();
+
+    seletorMesOverlay.classList.add('aberto');
+}
+
+// Fecha o seletor de mês
+function fecharSeletorMes(event) {
+    if (event && event.target !== seletorMesOverlay) return;
+
+    seletorMesOverlay.classList.remove('aberto');
+}
+
+// Avança ou volta o ano dentro do seletor
+function mudarAno(direcao) {
+    anoSeletor += direcao;
+    atualizarSeletorMes();
+}
+
+// Atualiza a seleção dos meses
+function atualizarSeletorMes() {
+    anoSeletorEl.textContent = anoSeletor;
+
+    document.querySelectorAll('#listaMeses button').forEach(botao => {
+        const mes = Number(botao.dataset.mes);
+
+        botao.classList.remove('selecionado');
+
+        const referencia = dataEscolhida || inicioSemana;
+
+        if (
+            referencia.getMonth() === mes &&
+            referencia.getFullYear() === anoSeletor
+        ) {
+            botao.classList.add('selecionado');
+        }
+
+        botao.onclick = () => selecionarMes(mes);
+    });
+}
+
+// Ao escolher o mês, posiciona o calendário na primeira semana dele
+
+function selecionarMes(mes) {
+    const primeiroDiaMes = new Date(anoSeletor, mes, 1);
+    primeiroDiaMes.setHours(0, 0, 0, 0);
+
+    const ultimoDiaMes = new Date(anoSeletor, mes + 1, 0);
+    ultimoDiaMes.setHours(0, 0, 0, 0);
+
+    let novaData;
+
+    // Se o mês escolhido já passou, impede a navegação para datas passadas.
+    if (ultimoDiaMes < hoje) {
+        novaData = new Date(hoje);
+    } else if (primeiroDiaMes < hoje) {
+        novaData = new Date(hoje);
+    } else {
+        novaData = new Date(primeiroDiaMes);
+    }
+
+    dataEscolhida = novaData;
+    inicioSemana = obterSegunda(novaData);
+
+    fecharSeletorMes();
+    gerarCalendario();
+
+    resumoDataEl.textContent = novaData.toLocaleDateString('pt-BR', {
+        weekday: 'long',
+        day: '2-digit',
+        month: 'long',
+        year: 'numeric'
+    });
+
+    statusTesteEl.style.display = 'none';
+}
+
+// Seleção de horário fictício
+function selecionarHorario(botao) {
+    document.querySelectorAll('#horariosModal button')
+        .forEach(b => b.classList.remove('ativo'));
+
+    botao.classList.add('ativo');
+    resumoHorarioEl.textContent = botao.textContent;
+    statusTesteEl.style.display = 'none';
+}
+
+function confirmarTeste() {
+    statusTesteEl.style.display = 'block';
+    statusTesteEl.textContent =
+        'Pré-visualização: nenhuma reserva ou pagamento foi realizado.';
+}
+
+modalTeste.addEventListener('click', (e) => {
+    if (e.target === modalTeste) fecharModalTeste();
+});
+
+document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+        fecharSeletorMes();
+        fecharModalTeste();
+    }
+});
+</script>
+</body>
+</html>
