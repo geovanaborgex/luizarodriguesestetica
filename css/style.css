@@ -2206,3 +2206,125 @@ border:1px solid #ccc;
         gap: 10px;
     }
 }
+
+
+/* =========================================
+   BOTÕES DE HORÁRIOS - ESTILO PREMIUM
+========================================= */
+
+/* Faixa horizontal dos horários */
+.horarios-modal {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 12px;
+
+    width: 100%;
+    min-width: 0;
+
+    padding: 14px 4px 18px;
+
+    overflow-x: auto;
+    overflow-y: hidden;
+
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+
+    scrollbar-width: none;
+    cursor: grab;
+}
+
+.horarios-modal::-webkit-scrollbar {
+    display: none;
+}
+
+/* Botão individual */
+.horarios-modal .horario-opcao {
+    flex: 0 0 auto;
+
+    min-width: 88px;
+    padding: 13px 20px;
+
+    border: 1px solid #deded2;
+    border-radius: 14px;
+
+    background: #ffffff;
+    color: #6B6E55;
+
+    font-family: "Poppins", sans-serif;
+    font-size: 0.95rem;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+
+    cursor: pointer;
+
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.035);
+
+    transition:
+        background 0.25s ease,
+        color 0.25s ease,
+        border-color 0.25s ease,
+        transform 0.25s ease,
+        box-shadow 0.25s ease;
+
+    white-space: nowrap;
+}
+
+/* Passar o mouse */
+.horarios-modal .horario-opcao:hover {
+    background: #f4f3ed;
+    border-color: #C9A86A;
+    color: #575945;
+
+    transform: translateY(-2px);
+
+    box-shadow: 0 6px 14px rgba(107, 110, 85, 0.10);
+}
+
+/* Horário selecionado */
+.horarios-modal .horario-opcao.ativo {
+    background: #6B6E55;
+    border: 1px solid #6B6E55;
+
+    color: #ffffff;
+
+    font-weight: 700;
+
+    box-shadow: 0 5px 14px rgba(107, 110, 85, 0.22);
+
+    transform: translateY(-2px);
+}
+
+/* Efeito ao clicar */
+.horarios-modal .horario-opcao:active {
+    transform: scale(0.96);
+}
+
+/* Acessibilidade pelo teclado */
+.horarios-modal .horario-opcao:focus-visible {
+    outline: 2px solid #C9A86A;
+    outline-offset: 3px;
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+    .horarios-modal {
+        gap: 9px;
+        padding: 12px 3px 16px;
+    }
+
+    .horarios-modal .horario-opcao {
+        min-width: 82px;
+        padding: 12px 17px;
+        font-size: 0.88rem;
+        border-radius: 12px;
+    }
+}
+
+@media (max-width: 380px) {
+    .horarios-modal .horario-opcao {
+        min-width: 76px;
+        padding: 11px 14px;
+        font-size: 0.84rem;
+    }
+}
