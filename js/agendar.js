@@ -473,17 +473,6 @@ function abrirModalHorario() {
         return;
     }
 
-    document.getElementById("resumoNome").textContent = nome;
-
-    document.getElementById("resumoTelefone").textContent =
-        document.getElementById("telefone").value;
-
-    document.getElementById("resumoProcedimento").textContent =
-        procedimentosSelecionados.join(", ");
-
-    document.getElementById("resumoValor").textContent =
-        formatarMoeda(obterTotalProcedimentos());
-
     const modal = document.getElementById("modalHorario");
 
     modal.style.display = "flex";
