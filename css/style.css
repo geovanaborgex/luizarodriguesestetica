@@ -1114,33 +1114,29 @@ border:1px solid #ccc;
   gap: 12px;
   margin-top: 15px;
 }
-
 .horarios-modal {
-  display: flex;
-  gap: 12px;
-  overflow: hidden;
-  flex: 1;
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 10px;
+    width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 10px 2px 14px;
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+
+    /* Oculta a barra de rolagem */
+    scrollbar-width: none;
 }
 
-.horarios-modal button {
-  min-width: 90px;
-  border: 1px solid #D2C2A1;
-  background: white;
-  color: #6B6E55;
-  border-radius: 14px;
-  padding: 14px 22px;
-  cursor: pointer;
-  transition: .3s;
-  font-family: 'Poppins';
+.horarios-modal::-webkit-scrollbar {
+    display: none;
 }
 
-.horarios-modal button.ativo {
-  background: rgba(200,170,114,0.15);
-  border: 2px solid #C8AA72;
-  color: #6B6E55;
-  font-weight: 700;
+.horarios-modal .horario-opcao {
+    flex: 0 0 auto;
+    white-space: nowrap;
 }
-
 .btn-seta-horario {
   width: 42px;
   height: 42px;
@@ -1153,10 +1149,6 @@ border:1px solid #ccc;
   transition: .3s;
 }
 
-.btn-seta-horario:hover {
-  background: #C8AA72;
-  color: white;
-}
 /* TÍTULO HORÁRIOS */
 
 .modal-conteudo h3 {
