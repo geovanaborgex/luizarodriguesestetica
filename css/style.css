@@ -1,3 +1,1809 @@
+/* ===================== */
+/* VARIÁVEIS */
+/* ===================== */
+:root {
+  --verde-escuro: #6B6E55;
+  --verde-claro: #3a7d5d;
+  --fundo: #f4f7f5;
+  --branco: #ffffff;
+
+  --dourado-gradiente: linear-gradient(
+    90deg,
+    #C5A46D,
+    #E6C98F,
+    #A67C3B,
+    #E6C98F,
+    #C5A46D
+  );
+}
+
+/* ===================== */
+/* RESET */
+/* ===================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ===================== */
+/* BASE */
+/* ===================== */
+body {
+  font-family: 'Poppins', sans-serif;
+  background: url('img/logo-verde.jpg') no-repeat center center fixed;
+  background-size: cover;
+  color: #333;
+}
+
+.section {
+  padding: 60px 20px;
+  text-align: center;
+}
+
+.section h2 {
+  color: var(--verde-escuro);
+  margin-bottom: 30px;
+}
+
+.linha {
+  border-top: 1px solid #fff;
+  width: 50%;
+  margin: 0 auto;
+}
+
+.hidden {
+  display: none;
+}
+
+/* ===================== */
+/* TEXTO */
+/* ===================== */
+.dourado-texto {
+  background: var(--dourado-gradiente);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* NOVO ESTILO PAGINA SERVIÇOS/CATALOGO */
+.catalogo-header {
+  text-align: center;
+  padding: 80px 20px 45px;
+}
+
+.subtitulo-catalogo {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+
+  color: #C9A86A;
+  font-family: "Poppins", sans-serif;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+
+.catalogo-header h1 {
+  font-family: "Playfair Display", serif;
+  font-size: 4rem;
+  font-weight: 500;
+  color: #6B6E55;
+  margin: 16px 0 10px;
+  line-height: 1.1;
+}
+
+.catalogo-header p {
+  font-family: "Poppins", sans-serif;
+  color: #666;
+  font-size: 1rem;
+  max-width: 500px;
+  margin: 0 auto;
+  line-height: 1.7;
+}
+
+.catalogo-filtros {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin: 10px auto 45px;
+}
+
+.catalogo-filtros button {
+  background: transparent;
+  border: 1px solid #b9b59f;
+  color: #6B6E55;
+  padding: 12px 30px;
+  border-radius: 30px;
+  font-family: "Poppins", sans-serif;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.catalogo-filtros button.ativo,
+.catalogo-filtros button:hover {
+  background: #6B6E55;
+  color: #fff;
+  border-color: #6B6E55;
+}
+
+.catalogo-grid {
+  width: 92%;
+  max-width: 1180px;
+  margin: 0 auto 60px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 28px;
+}
+
+.procedimento-card {
+  background: #fff;
+  border-radius: 22px;
+  padding: 18px 18px 22px;
+  box-shadow: 0 10px 26px rgba(0,0,0,0.08);
+  transition: 0.35s ease;
+  overflow: hidden;
+
+  display: grid;
+  grid-template-rows: 155px 24px 66px 1fr auto auto;
+}
+
+.procedimento-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 18px 36px rgba(0,0,0,0.12);
+}
+.procedimento-card img {
+  width: 100%;
+  height: 155px;
+  object-fit: cover;
+  border-radius: 16px;
+  margin-bottom: 18px;
+}
+
+.procedimento-card span {
+  display: block;
+  color: #B89055;
+  font-family: "Poppins", sans-serif;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+
+  margin-top: 8px; /* adiciona isso */
+  margin-bottom: 10px;
+}
+
+.procedimento-card h3 {
+  font-family: "Playfair Display", serif;
+  color: #2f3028;
+  font-size: 1.35rem;
+  font-weight: 600;
+  margin-bottom: 12px;
+  line-height: 1.25;
+}
+
+.procedimento-card > p {
+  color: #5f5f5f;
+  font-family: "Poppins", sans-serif;
+  font-size: 0.92rem;
+  line-height: 1.6;
+  margin-bottom: 18px;
+}
+
+.procedimento-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+
+  border-top: 1px solid #eee8dc;
+  padding-top: 14px;
+  margin-bottom: 18px;
+}
+
+.procedimento-info p {
+  margin: 0;
+  font-family: "Poppins", sans-serif;
+  color: #3f4033;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.procedimento-info i {
+  color: #B89055;
+  margin-right: 6px;
+}
+
+.btn-procedimento {
+  display: block;
+  text-align: center;
+
+  border: 1.5px solid #C9A86A;
+  color: #B89055;
+  padding: 12px 22px;
+  border-radius: 30px;
+  font-family: "Poppins", sans-serif;
+  font-weight: 700;
+  text-decoration: none;
+  transition: 0.3s ease;
+}
+
+.btn-procedimento:hover {
+  background: linear-gradient(90deg,#C8AA72,#DCC08D,#B89055);
+  color: #fff;
+  transform: translateY(-2px);
+}
+
+@media (max-width: 1050px) {
+  .catalogo-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 780px) {
+  .catalogo-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .catalogo-header h1 {
+    font-size: 2.8rem;
+  }
+}
+
+@media (max-width: 520px) {
+  .catalogo-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ===================== */
+/* SERVIÇOS */
+/* ===================== 
+.services {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 25px;
+}
+
+.card {
+  background: white;
+  padding: 25px;
+  border-radius: 20px;
+  transition: 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-10px);
+}
+*/
+/* ===================== */
+/* BOTOES */
+/* ===================== */
+.btn {
+  display: inline-block;
+  padding: 12px 25px;
+  background: var(--dourado-gradiente);
+  border-radius: 30px;
+  text-decoration: none;
+  color: white;
+  transition: all 0.3s ease;
+}
+
+.btn:visited {
+  color: white;
+}
+
+.btn:hover {
+  transform: scale(1.08);
+}
+
+/* BOTÃO AGENDAR */
+.btn-agendar-float{
+  position: fixed;
+
+  right: 24px !important;
+  bottom: 160px !important;
+
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  background: #6B6E55;
+  color: #D6B777;
+
+  padding: 14px 22px;
+
+  border-radius: 40px;
+
+  text-decoration: none;
+  font-family: "Poppins", sans-serif;
+  font-weight: 600;
+
+  box-shadow: 0 10px 25px rgba(0,0,0,.18);
+
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(15px);
+
+  transition: .3s ease;
+  z-index: 9999;
+}
+
+
+/* NOVO SERVICOS inicio*/
+.servicos-home {
+  padding: 70px 8% 60px;
+  text-align: center;
+  background: #fbfaf7;
+}
+
+.servicos-header span {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  color: #C9A86A;
+  font-family: "Poppins", sans-serif;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+.servicos-header h2 {
+  font-family: "Playfair Display", serif;
+  font-size: 3rem;
+  color: #6B6E55;
+  font-weight: 500;
+  margin: 12px 0;
+}
+
+.servicos-header p {
+  max-width: 620px;
+  margin: 0 auto 40px;
+  color: #555;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.servicos-cards-home {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 22px;
+  max-width: 1200px;
+  margin: 0 auto 34px;
+}
+
+.servico-card-home {
+  background: #fff;
+  border-radius: 20px;
+  padding: 28px 22px 24px;
+  box-shadow: 0 12px 28px rgba(0,0,0,0.08);
+  transition: 0.35s ease;
+}
+
+.servico-card-home:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 18px 35px rgba(0,0,0,0.12);
+}
+
+.servico-card-home img {
+  width: 125px;
+  height: 125px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 2px solid #D6B777;
+  margin-bottom: 18px;
+}
+
+.servico-card-home h3 {
+  font-family: "Playfair Display", serif;
+  color: #3f4033;
+  font-size: 1.35rem;
+  font-weight: 500;
+}
+
+.servico-card-home h3::after {
+  content: "";
+  display: block;
+  width: 36px;
+  height: 2px;
+  background: #C9A86A;
+  margin: 12px auto 0;
+}
+
+.btn-catalogo-home {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 15px 34px;
+  border: 1.8px solid #C9A86A;
+  border-radius: 35px;
+  color: #D6B777;
+  text-decoration: none;
+  font-family: "Poppins", sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  transition: 1.2s ease;
+}
+
+.btn-catalogo-home:hover {
+  background: linear-gradient(90deg,#6B6E55,#777a5d);
+  color: white;
+  transform: translateY(-2px);
+}
+
+.cabelo {
+  background-image: url('../images/CABELO.jpeg');
+}
+
+.pele {
+  background-image: url('../images/MAKE2.jpeg');
+}
+
+.sobrancelha {
+  background-image: url('../images/SOMBRANCELHA.jpeg');
+}
+
+.cuidados {
+  background-image: url('../images/LIMPEZAPELE.jpeg');
+}
+
+.cilios {
+  background-image: url('../images/CILIOS.jpeg');
+}
+
+/* ===================== */
+/* HISTÓRIA */
+/* ===================== */
+#historia {
+  background: #6B6E55;
+  max-width: 900px;
+  margin: 40px auto;
+  padding: 40px 25px;
+  border-radius: 20px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+}
+
+#historia h2 {
+  color: white;
+  margin-bottom: 20px;
+}
+
+#historia h2::after {
+  content: '';
+  width: 60px;
+  height: 1px;
+  background: var(--dourado-gradiente);
+  display: block;
+  margin: 10px auto 0;
+}
+
+#historia p {
+  line-height: 1.7;
+  margin-bottom: 15px;
+  text-align: justify;
+  color: white
+}
+
+.historia-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 60px;
+  flex-wrap: wrap;
+  max-width: 1100px;
+  margin: auto;
+}
+
+.historia-texto {
+  flex: 1;
+  min-width: 300px;
+}
+
+.historia-texto p {
+  margin-bottom: 15px;
+}
+
+.historia-foto {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+}
+
+.historia-foto img {
+  width: 300px;
+  height: 300px;
+  object-fit: cover;
+  border-radius: 50%;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+/* ===================== */
+/* CARROSSEL  */  
+/* ===================== */
+.carousel {
+  width: 78%;
+  max-width: 1000px;
+  margin: 15px auto 0;
+  overflow: hidden;
+}
+
+.carousel-track {
+  display: flex;
+  gap: 16px;
+  transition: transform 0.6s ease;
+}
+
+.carousel-track img {
+  flex: 0 0 calc((100% - 32px) / 3);
+  max-width: calc((100% - 32px) / 3);
+
+  border-radius: 14px;
+  object-fit: contain;
+}
+
+/* esconder botões */
+.carousel button {
+  display: none;
+}
+
+
+/* botao subir page */
+/* ===================*/
+.btn-topo {
+  position: fixed;
+  bottom: 95px;
+  right: 26px;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: none;
+  background: #6B6E55;
+  color: #D6B777;
+  font-size: 1.1rem;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.18);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(12px);
+  transition: 0.3s ease;
+  z-index: 9999;
+}
+
+.btn-topo.aparecer {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.btn-topo:hover {
+  background: linear-gradient(90deg,#C8AA72,#DCC08D,#B89055);
+  color: white;
+}
+
+/* ===================== */
+/* FOOTER */
+/* ===================== */
+
+footer {
+  background: #6B6E55;
+  color: white;
+  
+  padding: 50px 20px 0;
+  margin-bottom: 0;
+}
+
+.footer-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+
+  gap: 40px;
+  flex-wrap: wrap;
+
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.footer-col {
+  flex: 1;
+  min-width: 180px;
+  margin: 0;
+}
+
+.footer-col h3 {
+  margin-bottom: 15px;
+  font-size: 1.1rem;
+}
+
+.footer-col p {
+  margin-bottom: 8px;
+  font-size: 0.9rem;
+}
+
+.footer-logo {
+  width: 140px;
+  max-width: 100%;
+  opacity: 0.9;
+  margin: 0;
+}
+
+.footer-adm {
+  width: 70px;
+  max-width: 100%;
+  opacity: 0.9;
+  margin: 0;
+}
+
+/* LINKS */
+
+footer a {
+  color: #fff;
+  text-decoration: none;
+}
+
+footer a:hover {
+  color: #D6B777;
+}
+
+.redes a {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.footer-links {
+  list-style: none;
+  padding: 0;
+  color: #fff;
+}
+
+.footer-links li {
+  margin-bottom: 8px;
+}
+
+.footer-links a {
+  color: white;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+.footer-links a:hover {
+  color: #D6B777;
+}
+
+/* REDES */
+.redes {
+  display: flex;
+  gap: 15px;
+}
+
+.redes img {
+  width: 30px;
+  filter: brightness(0) invert(1);
+  transition: 0.3s;
+}
+
+.redes img:hover {
+  transform: scale(1.15);
+  opacity: 0.8;
+}
+
+/* BOTTOM */
+.footer-bottom {
+  border-top: 1px solid rgba(255,255,255,.12);
+  text-align: center;
+
+  margin-top: 40px;
+  padding: 18px 20px;
+}
+
+.footer-bottom p {
+  margin: 0;
+  font-family: "Poppins", sans-serif;
+  font-size: 0.92rem;
+  font-weight: 300;
+  color: rgba(255,255,255,.75);
+  letter-spacing: 0.3px;
+}
+/* ===================== */
+/* ANIMAÇÃO */
+/* ===================== */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* CARD COM IMAGEM 
+.card {
+  position: relative;
+  color: white;
+  border-radius: 20px;
+  overflow: hidden;
+  height: 280px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 20px;
+  background-size: cover;
+  background-position: center;
+  transition: 0.3s;
+}
+
+
+.card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.55);
+}
+
+
+.card h3,
+.card p {
+  position: relative;
+}
+
+
+.card:hover {
+  transform: scale(1.03);
+}
+*/
+
+
+/* PÁGINA SERVIÇOS */
+
+.servicos-page{
+padding:60px 20px;
+max-width:1100px;
+margin:auto;
+}
+
+.servicos-page h2{
+text-align:center;
+margin-bottom:50px;
+color:#6B6E55;
+}
+
+/* ITEM */
+
+.servico-item{
+display:flex;
+align-items:center;
+gap:40px;
+margin-bottom:50px;
+}
+
+/* IMAGEM */
+
+.servico-item img{
+width:350px;
+height:250px;
+object-fit:cover;
+border-radius:10px;
+box-shadow:0 5px 15px rgba(0,0,0,0.1);
+}
+
+/* TEXTO */
+
+.texto{
+flex:1;
+}
+
+.texto h3{
+margin-bottom:10px;
+color:#6B6E55;
+}
+
+.texto p{
+margin-bottom:15px;
+color:#555;
+line-height:1.5;
+}
+
+/* RESPONSIVO (CELULAR) */
+
+@media(max-width:768px){
+.servico-item{
+flex-direction:column;
+text-align:center;
+}
+}
+/* ===== MODAL ===== */
+.modal{
+position: fixed;
+top: 0;
+left: 0;
+width: 100%;
+height: 100%;
+background: rgba(0,0,0,0.7);
+display: flex;
+justify-content: center;
+align-items: center;
+z-index: 9999;
+}
+
+.hidden{
+display: none;
+}
+
+.modal-content{
+  background: #ffffff;
+
+  border: 1px solid rgba(201,168,106,.28);
+
+  border-radius: 34px;
+
+  box-shadow:
+    0 20px 60px rgba(0,0,0,.12),
+    0 2px 12px rgba(201,168,106,.08);
+
+  padding: 42px;
+}
+
+/* BOTÃO FECHAR */
+.fechar{
+position: absolute;
+top: 10px;
+right: 20px;
+font-size: 30px;
+cursor: pointer;
+}
+
+/* GRID CATÁLOGO */
+.grid-catalogo{
+display: grid;
+grid-template-columns: repeat(3, 1fr);
+gap: 20px;
+margin-top: 20px;
+}
+
+.grid-catalogo img{
+width: 100%;
+height: 300px;
+object-fit: cover;
+border-radius: 10px;
+transition: 0.3s;
+}
+
+.grid-catalogo img:hover{
+transform: scale(1.05);
+}
+
+/* RESPONSIVO */
+@media(max-width:768px){
+.grid-catalogo{
+grid-template-columns: repeat(2, 1fr);
+}}
+
+/* CTA FINAL */
+
+.cta-agendar{
+
+background-size: cover;
+background-position: center;
+
+color: #6B6E55;
+text-align: center;
+padding: 80px 20px;
+margin-top: 20px;
+}
+
+.cta-agendar h2{
+font-size: 2rem;
+margin-bottom: 10px;
+}
+
+.cta-agendar p{
+margin-bottom: 10px;
+font-size: 1.1rem;
+}
+
+/* BOTÃO DESTACADO */
+
+.btn-cta{
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 15px 34px;
+  margin-top: 42px;
+  border: 1.8px solid #C9A86A;
+  border-radius: 35px;
+  color: #D6B777;
+  text-decoration: none;
+  font-family: "Poppins", sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  transition: 0.3s ease;
+}
+
+.btn-cta:hover{
+  background: linear-gradient(90deg,#6B6E55,#777a5d);
+  color: white;
+  transform: translateY(-2px);
+}
+
+.btn-add-proced{
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 20px;
+  margin-top: 10px;
+  border-radius: 35px;
+  background-color: #C9A86A;
+  border: 1.8px solid #C9A86A;
+  color: #ffffff;
+  text-decoration: none;
+  font-family: "Poppins";
+  font-weight: 200;
+}
+
+/* FORMULÁRIO */
+.form-agendamento{
+max-width:500px;
+margin:50px auto;
+background:#fff;
+padding:30px;
+border-radius:20px;
+box-shadow:0 10px 20px #6B6E55;
+}
+
+.form-agendamento h2{
+text-align:center;
+margin-bottom:20px;
+color:#6B6E55;
+}
+
+.form-group{
+margin-bottom:15px;
+text-align:left;
+}
+
+.form-group label{
+display:block;
+margin-bottom:5px;
+font-weight:500;
+}
+
+.form-group input,
+.form-group select{
+width:100%;
+padding:10px;
+border-radius:10px;
+border:1px solid #ccc;
+}
+
+.whatsapp-float {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  width: 60px;
+  height: 60px;
+  z-index: 999;
+}
+
+.whatsapp-float img {
+  width: 100%;
+  border-radius: 50%;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+  transition: 0.3s;
+}
+
+.whatsapp-float img:hover {
+  transform: scale(1.1);
+}
+
+/* MODAL AGENDAMENTO */
+.modal-conteudo {
+  background: #ffffff !important;
+
+  width: 90%;
+  max-width: 900px;
+  min-height: 500px;
+
+  border-radius: 34px;
+  padding: 48px 45px 45px;
+
+  position: relative;
+  overflow: hidden;
+
+  border: 1px solid rgba(201,168,106,.35);
+
+  box-shadow:
+    0 18px 50px rgba(0,0,0,.12),
+    0 2px 14px rgba(201,168,106,.12);
+
+  font-family: 'Poppins', sans-serif;
+}
+
+.modal-conteudo::before {
+  content: "";
+  position: absolute;
+  top: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+
+  width: 95px;
+  height: 2px;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #D6B777,
+    transparent
+  );
+
+  border-radius: 999px;
+}
+
+.modal-conteudo h2 {
+  font-size: 2rem;
+  color: #6B6E55;
+  margin-bottom: 30px;
+}
+
+.fechar-modal {
+  position: absolute;
+  top: 25px;
+  right: 30px;
+  border: none;
+  background: none;
+  font-size: 35px;
+  cursor: pointer;
+  color: #7A7A6A;
+  transition: .3s;
+}
+
+.fechar-modal:hover {
+  transform: rotate(90deg);
+}
+
+/* DIAS */
+
+.dias-modal {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 35px;
+  flex-wrap: wrap;
+}
+
+.dias-modal button {
+  width: 75px;
+  height: 80px;
+  border-radius: 18px;
+  border: 1px solid #D5D1C8;
+  background: white;
+  color: #6B6E55;
+  font-family: 'Poppins';
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: .3s;
+  font-weight: 500;
+}
+
+.dias-modal button strong {
+  display: block;
+  font-size: 1.4rem;
+}
+
+.dias-modal button:hover {
+  background: #6B6E55;
+  color: white;
+  transform: translateY(-3px);
+}
+
+.dias-modal button.ativo {
+  background: #6B6E55;
+  color: white;
+  transform: translateY(-3px);
+}
+
+/* BARRA HORÁRIOS AGENDAMENTOS */
+
+.horarios-topo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 15px;
+}
+
+.horarios-modal {
+  display: flex;
+  gap: 12px;
+  overflow: hidden;
+  flex: 1;
+}
+
+.horarios-modal button {
+  min-width: 90px;
+  border: 1px solid #D2C2A1;
+  background: white;
+  color: #6B6E55;
+  border-radius: 14px;
+  padding: 14px 22px;
+  cursor: pointer;
+  transition: .3s;
+  font-family: 'Poppins';
+}
+
+.horarios-modal button.ativo {
+  background: rgba(200,170,114,0.15);
+  border: 2px solid #C8AA72;
+  color: #6B6E55;
+  font-weight: 700;
+}
+
+.btn-seta-horario {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: none;
+  background: #F5F3EC;
+  color: #6B6E55;
+  font-size: 28px;
+  cursor: pointer;
+  transition: .3s;
+}
+
+.btn-seta-horario:hover {
+  background: #C8AA72;
+  color: white;
+}
+/* TÍTULO HORÁRIOS */
+
+.modal-conteudo h3 {
+  color: #6B6E55;
+  font-size: 1.4rem;
+  margin-bottom: 10px;
+}
+
+/* RESUMO */
+
+.resumo-modal {
+  background: #FFFEFC;
+  border-radius: 22px;
+  padding: 25px;
+  border: 1px solid rgba(201,168,106,.22);
+  box-shadow: 0 10px 24px rgba(0,0,0,.05);
+  margin-top: 20px;
+}
+
+.resumo-modal p {
+  margin: 10px 0;
+  color: #555;
+}
+
+.resumo-modal strong {
+  color: #6B6E55;
+}
+
+/* BOTÃO */
+
+.btn-confirmar-horario {   
+  margin-top: 30px;
+
+  width: fit-content;
+  min-width: 320px;
+
+  padding: 16px 34px;
+
+  border-radius: 18px;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  margin-left: auto;
+  margin-right: auto;
+
+  border: 1.8px solid #C9A86A;
+  background: transparent;
+
+  color: #D6B777;
+  text-decoration: none;
+
+  font-family: "Poppins", sans-serif;
+  font-size: 1rem;
+  font-weight: 600;
+
+  cursor: pointer;
+  letter-spacing: 0.5px;
+
+  transition: 0.35s ease;
+}
+
+.btn-confirmar-horario:hover {
+  background: linear-gradient(90deg,#6B6E55,#777a5d);
+  color: white;
+  transform: translateY(-2px);
+}
+
+.modal-horario {
+  display: none;
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+
+  background: rgba(28, 28, 28, 0.38) !important;
+  backdrop-filter: blur(5px);
+
+  justify-content: center !important;
+  align-items: center !important;
+
+  z-index: 999999 !important;
+}
+@media (max-width: 768px) {
+
+  .modal-conteudo {
+    width: 95% !important;
+    max-width: 95% !important;
+    padding: 22px 18px !important;
+    border-radius: 22px !important;
+
+    max-height: 90vh;
+    overflow-y: auto;
+  }
+
+  .modal-conteudo h2 {
+    font-size: 1.4rem;
+    text-align: center;
+  }
+
+  .calendario-topo {
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .calendario-topo h3 {
+    font-size: 1.1rem;
+  }
+
+  .dias-modal {
+    justify-content: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .dias-modal button {
+    width: 60px;
+    height: 70px;
+    font-size: 0.8rem;
+  }
+
+  .horarios-topo {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .horarios-modal {
+    overflow-x: auto;
+    padding-bottom: 8px;
+  }
+
+  .horarios-modal button {
+    min-width: 80px;
+    padding: 10px 14px;
+    font-size: 0.85rem;
+  }
+
+  .resumo-modal {
+    padding: 18px;
+  }
+
+  .btn-confirmar-horario {
+    min-width: 100%;
+    font-size: 0.95rem;
+  }
+}
+
+
+/* calendario */
+.calendario-topo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 25px;
+  margin-bottom: 20px;
+}
+
+.calendario-topo h3 {
+  color: #6B6E55;
+  font-size: 1.5rem;
+}
+
+.calendario-topo button {
+  border: none;
+  background: white;
+  color: #6B6E55;
+  font-size: 2rem;
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  cursor: pointer;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+}
+
+.dias-modal {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  flex-wrap: nowrap;
+  margin-bottom: 35px;
+}
+
+/* domingo esconder */
+.dias-modal button.domingo {
+  background: #ECECEC;
+  color: #A9A9A9;
+  border-color: #DADADA;
+  cursor: not-allowed;
+  opacity: 0.8;
+}
+
+.dias-modal button.domingo:hover {
+  transform: none;
+  background: #ECECEC;
+  color: #A9A9A9;
+}
+
+/* hoje colorido */
+.dias-modal button.hoje {
+  background: rgba(200,170,114,0.15);
+  border: 2px solid #C8AA72;
+  color: #6B6E55;
+  font-weight: 700;
+}
+
+.dias-modal button.hoje strong {
+  color: #B89055;
+}
+
+.status-agendamento {
+  display: none;
+  text-align: center;
+  color: #6B6E55;
+  font-weight: 600;
+  margin: 15px 0;
+}
+
+.swal2-container {
+  z-index: 1000000 !important;
+}
+
+/* ==========================
+   SWEET ALERT PREMIUM
+========================== */
+
+.swal2-container {
+  z-index: 1000000 !important;
+}
+
+.swal2-backdrop-show {
+  backdrop-filter: blur(6px);
+  background: rgba(28, 28, 28, 0.38) !important;
+}
+
+/* Caixa principal */
+.swal-premium {
+  border-radius: 34px !important;
+  border: 1px solid rgba(201,168,106,.25) !important;
+
+  background: #ffffff !important;
+
+  box-shadow:
+    0 18px 50px rgba(0,0,0,.12),
+    0 2px 14px rgba(201,168,106,.10) !important;
+
+  padding: 2.5rem !important;
+}
+
+/* Título */
+.swal2-title {
+  font-family: "Playfair Display", serif !important;
+  color: #4d4f3f !important;
+  font-size: 2rem !important;
+}
+
+/* Texto */
+.swal2-html-container {
+  font-family: "Poppins", sans-serif !important;
+  color: #6b6e55 !important;
+  font-size: 1rem !important;
+}
+
+/* Área dos botões */
+.swal2-actions {
+  gap: 12px !important;
+  margin-top: 24px !important;
+}
+
+/* BOTÃO WHATSAPP */
+.swal-btn-whatsapp {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+
+  border-radius: 999px !important;
+  padding: 14px 26px !important;
+
+  border: 1.5px solid #C9A86A !important;
+  background: #ffffff !important;
+
+  color: #B89055 !important;
+  font-family: "Poppins", sans-serif !important;
+  font-weight: 600 !important;
+  font-size: 0.95rem !important;
+
+  transition: .3s ease !important;
+}
+
+.swal-btn-whatsapp:hover {
+  background: linear-gradient(
+    90deg,
+    #C8AA72,
+    #DCC08D,
+    #B89055
+  ) !important;
+
+  color: white !important;
+  transform: translateY(-2px);
+}
+
+/* BOTÃO FECHAR */
+.swal-btn-fechar {
+  border-radius: 999px !important;
+  padding: 14px 24px !important;
+
+  border: 1.5px solid rgba(107,110,85,.18) !important;
+  background: transparent !important;
+
+  color: #6B6E55 !important;
+  font-family: "Poppins", sans-serif !important;
+  font-weight: 600 !important;
+
+  transition: .3s ease !important;
+}
+
+.swal-btn-fechar:hover {
+  background: #f6f6f2 !important;
+}
+
+
+.aviso-agendamento{
+
+  margin-top:20px;
+
+  padding:16px 20px;
+
+  border-radius:14px;
+
+  background:#F8F6F2;
+
+  border:1px solid rgba(200,170,114,.35);
+
+  display:flex;
+
+  align-items:center;
+
+  justify-content:space-between;
+
+  gap:18px;
+
+  font-family:"Poppins",sans-serif;
+
+  font-size:.92rem;
+
+  color:#555;
+
+}
+
+.aviso-agendamento i{
+
+  color:#25D366;
+
+  font-size:1.3rem;
+
+}
+
+.aviso-agendamento strong{
+
+  color:#6B6E55;
+
+}
+
+.aviso-agendamento a{
+
+  background:#25D366;
+
+  color:white;
+
+  text-decoration:none;
+
+  padding:10px 18px;
+
+  border-radius:30px;
+
+  font-weight:600;
+
+  transition:.3s;
+
+  white-space:nowrap;
+
+}
+
+.aviso-agendamento a:hover{
+
+  transform:translateY(-2px);
+
+  background:#20bd5a;
+
+}
+
+@media(max-width:768px){
+
+  .aviso-agendamento{
+
+      flex-direction:column;
+
+      text-align:center;
+
+  }
+
+}
+
+.modal-senha{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.5);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  opacity:0;
+  visibility:hidden;
+  transition:.3s;
+  z-index:99999;
+  padding:20px;
+}
+
+.modal-senha.aberto{
+  opacity:1;
+  visibility:visible;
+}
+
+.modal-senha-box{
+  width:100%;
+  max-width:420px;
+  background:#fff;
+  border-radius:24px;
+  padding:35px;
+  text-align:center;
+  position:relative;
+  box-shadow:0 20px 60px rgba(0,0,0,.2);
+  transform:translateY(20px);
+  transition:.3s;
+}
+
+.modal-senha.aberto .modal-senha-box{
+  transform:translateY(0);
+}
+
+.fechar-modal-senha{
+  position:absolute;
+  top:15px;
+  right:15px;
+  width:35px;
+  height:35px;
+  border:none;
+  border-radius:50%;
+  background:#f3f3f3;
+  color:#666;
+  font-size:24px;
+  cursor:pointer;
+}
+
+.icone-senha{
+  width:65px;
+  height:65px;
+  margin:0 auto 18px;
+  border-radius:50%;
+  background:#f4efe5;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:28px;
+}
+
+.modal-senha-box h2{
+  color:#6B6E55;
+  font-size:24px;
+  margin-bottom:8px;
+}
+
+.modal-senha-box p{
+  color:#777;
+  font-size:14px;
+  margin-bottom:25px;
+}
+
+#senhaAdmin{
+  width:100%;
+  padding:14px 16px;
+  border:1px solid #ddd;
+  border-radius:12px;
+  outline:none;
+  font-family:'Poppins',sans-serif;
+  font-size:15px;
+  margin-bottom:15px;
+}
+
+#senhaAdmin:focus{
+  border-color:#6B6E55;
+}
+
+.btn-entrar-admin{
+  width:100%;
+  padding:14px;
+  border:none;
+  border-radius:12px;
+  background:#6B6E55;
+  color:white;
+  font-family:'Poppins',sans-serif;
+  font-weight:600;
+  cursor:pointer;
+  transition:.25s;
+}
+
+.btn-entrar-admin:hover{
+  background:#575945;
+  transform:translateY(-2px);
+}
+
+@media(max-width:500px){
+  .modal-senha-box{
+    padding:30px 22px;
+    border-radius:20px;
+  }
+
+  .modal-senha-box h2{
+    font-size:21px;
+  }
+}
+
+/* Etapa de sinal e política de agendamento */
+#etapaSinal {
+  max-height: 80vh;
+  overflow-y: auto;
+  padding: 8px 4px;
+}
+
+#etapaSinal h2 {
+  color: #575945;
+  text-align: center;
+  margin: 18px 0 8px;
+}
+
+.subtitulo-sinal {
+  text-align: center;
+  color: #666;
+  font-size: 14px;
+  margin-bottom: 20px;
+}
+
+.resumo-sinal {
+  background: #f1f3ea;
+  border-radius: 12px;
+  padding: 16px;
+  margin: 16px 0;
+  overflow-wrap: anywhere;
+}
+
+.resumo-sinal p {
+  margin: 9px 0;
+}
+
+.linha-sinal {
+  border-top: 1px solid #d5d7c9;
+  padding-top: 12px;
+  margin-top: 12px !important;
+  color: #575945;
+  font-size: 17px;
+}
+
+.politica-agendamento {
+  background: #fff;
+  border: 1px solid #e2e2d9;
+  border-radius: 12px;
+  padding: 16px;
+  margin: 18px 0;
+  line-height: 1.6;
+  font-size: 14px;
+}
+
+.politica-agendamento h3 {
+  color: #575945;
+  margin: 0 0 12px;
+}
+
+.politica-agendamento p {
+  margin: 0 0 12px;
+}
+
+.politica-agendamento .aceite-politica {
+  border-top: 1px solid #e2e2d9;
+  padding-top: 12px;
+  margin-bottom: 0;
+  font-weight: 600;
+}
+
+.area-pagamento {
+  text-align: center;
+  background: #f8f8f4;
+  border: 1px solid #e2e2d9;
+  border-radius: 12px;
+  padding: 20px 16px;
+  margin: 18px 0;
+}
+
+.area-pagamento > i {
+  font-size: 26px;
+  color: #6b6e55;
+}
+
+.area-pagamento h3 {
+  color: #575945;
+  margin: 10px 0;
+}
+
+.area-pagamento p {
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.aviso-pagamento-teste {
+  background: #fff4d9;
+  color: #70591c;
+  border-radius: 8px;
+  padding: 10px;
+}
+
+.btn-voltar-horario {
+  display: block;
+  width: 100%;
+  padding: 13px;
+  margin-top: 12px;
+  border: 1px solid #6b6e55;
+  border-radius: 8px;
+  background: #fff;
+  color: #575945;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-voltar-horario:hover {
+  background: #f1f3ea;
+}
+
+@media (max-width: 480px) {
+  #etapaSinal {
+    max-height: 75vh;
+  }
+
+  .politica-agendamento,
+  .resumo-sinal,
+  .area-pagamento {
+    padding: 12px;
+  }
+}
+
 /* ==========================================
    NOVO CALENDÁRIO SEMANAL DE AGENDAMENTO
 ========================================== */
