@@ -479,3 +479,47 @@ window.addEventListener("storage", evento => {
 });
 
 inicializarRelatorio();
+
+
+/* =========================================
+   MENU RESPONSIVO
+========================================= */(() => {
+    const iniciarMenu = () => {
+        const menuToggle = document.getElementById('menuToggle');
+        const sidebar = document.querySelector('.sidebar');
+        const menuOverlay = document.getElementById('menuOverlay');
+
+        if (!menuToggle || !sidebar) return;
+        if (menuToggle.dataset.menuConfigurado === 'true') return;
+        menuToggle.dataset.menuConfigurado = 'true';
+
+        const fecharMenu = () => {
+            sidebar.classList.remove('open');
+            menuOverlay?.classList.remove('active');
+            menuToggle.setAttribute('aria-expanded', 'false');
+            menuToggle.setAttribute('aria-label', 'Abrir menu');
+        };
+
+        menuToggle.addEventListener('click', () => {
+            const aberto = sidebar.classList.toggle('open');
+
+            menuOverlay?.classList.toggle('active', aberto);
+            menuToggle.setAttribute('aria-expanded', String(aberto));
+            menuToggle.setAttribute(
+                'aria-label',
+                aberto ? 'Fechar menu' : 'Abrir menu'
+            );
+        });
+
+        menuOverlay?.addEventListener('click', fecharMenu);
+    };
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', iniciarMenu, {
+            once: true
+        });
+    } else {
+        iniciarMenu();
+    }
+})();
+
