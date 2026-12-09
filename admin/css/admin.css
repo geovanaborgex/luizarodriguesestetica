@@ -610,3 +610,23 @@ section{
     font-size:24px;
   }
 }
+
+/* Radios do modal de bloqueio: radio e texto lado a lado */
+label:has(> input[type="radio"]) {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 8px;
+  margin: 8px 0;
+  text-align: left;
+  cursor: pointer;
+}
+
+label:has(> input[type="radio"]) > input[type="radio"] {
+  width: 18px;
+  height: 18px;
+  flex: 0 0 auto;
+  margin: 0;
+  padding: 0;
+  accent-color: #6f755c;
+}

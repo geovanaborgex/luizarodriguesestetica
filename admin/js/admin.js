@@ -981,11 +981,6 @@ function abrirModalBloqueio(){
             Ocupar horários
         </h3>
 
-        <div class="meta">
-            Bloqueie um ou vários dias no mesmo horário.
-        </div>
-
-
         <label>
             Motivo do bloqueio
         </label>
@@ -995,7 +990,6 @@ function abrirModalBloqueio(){
             id="bloqueioMotivo"
             placeholder="Ex.: Férias, compromisso, médico..."
         >
-
 
         <div style="
             display:grid;
@@ -1033,11 +1027,6 @@ function abrirModalBloqueio(){
         </div>
 
 
-        <label style="margin-top:18px;">
-            Dias do compromisso
-        </label>
-
-
         <div class="tipo-bloqueio">
 
             <label class="opcao-tipo">
@@ -1051,7 +1040,7 @@ function abrirModalBloqueio(){
                 >
 
                 <span>
-                    Intervalo de dias
+                    Muitos dias(Ex: férias)
                 </span>
 
             </label>
@@ -1067,7 +1056,7 @@ function abrirModalBloqueio(){
                 >
 
                 <span>
-                    Dias específicos
+                    Dia específico
                 </span>
 
             </label>
@@ -1090,7 +1079,7 @@ function abrirModalBloqueio(){
 
                 <i class="fa-solid fa-lock"></i>
 
-                Ocupar horários
+                Bloquear horários
 
             </button>
 
@@ -1099,7 +1088,7 @@ function abrirModalBloqueio(){
                 class="btn btn-ghost"
                 onclick="closeModal()">
 
-                Cancelar
+                Fechar
 
             </button>
 

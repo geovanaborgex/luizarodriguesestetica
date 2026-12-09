@@ -1322,3 +1322,54 @@ if (document.readyState === "loading") {
 } else {
     inicializarCaixa();
 }
+
+
+/* =========================================
+   MENU RESPONSIVO
+========================================= */
+
+(() => {
+    const iniciarMenu = () => {
+        const menuToggle =
+            document.getElementById('menuToggle') ||
+            document.querySelector(
+                '[aria-label="Abrir menu"], [aria-label="Fechar menu"]'
+            );
+
+        const menuOverlay =
+            document.getElementById('menuOverlay') ||
+            document.querySelector('.menu-overlay');
+
+        if (!menuToggle) {
+            console.warn('Botão do menu não encontrado.');
+            return;
+        }
+
+        if (menuToggle.dataset.menuConfigurado === 'true') return;
+        menuToggle.dataset.menuConfigurado = 'true';
+
+        menuToggle.addEventListener('click', () => {
+            const aberto = document.body.classList.toggle('menu-aberto');
+
+            menuToggle.setAttribute('aria-expanded', String(aberto));
+            menuToggle.setAttribute(
+                'aria-label',
+                aberto ? 'Fechar menu' : 'Abrir menu'
+            );
+        });
+
+        menuOverlay?.addEventListener('click', () => {
+            document.body.classList.remove('menu-aberto');
+            menuToggle.setAttribute('aria-expanded', 'false');
+            menuToggle.setAttribute('aria-label', 'Abrir menu');
+        });
+    };
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', iniciarMenu, {
+            once: true
+        });
+    } else {
+        iniciarMenu();
+    }
+})();
