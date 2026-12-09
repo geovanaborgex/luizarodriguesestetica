@@ -1323,34 +1323,27 @@ if (document.readyState === "loading") {
     inicializarCaixa();
 }
 
-
-/* =========================================
-   MENU RESPONSIVO
-========================================= */
-
 (() => {
     const iniciarMenu = () => {
-        const menuToggle =
-            document.getElementById('menuToggle') ||
-            document.querySelector(
-                '[aria-label="Abrir menu"], [aria-label="Fechar menu"]'
-            );
+        const menuToggle = document.getElementById('menuToggle');
+        const sidebar = document.querySelector('.sidebar');
+        const menuOverlay = document.getElementById('menuOverlay');
 
-        const menuOverlay =
-            document.getElementById('menuOverlay') ||
-            document.querySelector('.menu-overlay');
-
-        if (!menuToggle) {
-            console.warn('Botão do menu não encontrado.');
-            return;
-        }
-
+        if (!menuToggle || !sidebar) return;
         if (menuToggle.dataset.menuConfigurado === 'true') return;
         menuToggle.dataset.menuConfigurado = 'true';
 
-        menuToggle.addEventListener('click', () => {
-            const aberto = document.body.classList.toggle('menu-aberto');
+        const fecharMenu = () => {
+            sidebar.classList.remove('open');
+            menuOverlay?.classList.remove('active');
+            menuToggle.setAttribute('aria-expanded', 'false');
+            menuToggle.setAttribute('aria-label', 'Abrir menu');
+        };
 
+        menuToggle.addEventListener('click', () => {
+            const aberto = sidebar.classList.toggle('open');
+
+            menuOverlay?.classList.toggle('active', aberto);
             menuToggle.setAttribute('aria-expanded', String(aberto));
             menuToggle.setAttribute(
                 'aria-label',
@@ -1358,11 +1351,7 @@ if (document.readyState === "loading") {
             );
         });
 
-        menuOverlay?.addEventListener('click', () => {
-            document.body.classList.remove('menu-aberto');
-            menuToggle.setAttribute('aria-expanded', 'false');
-            menuToggle.setAttribute('aria-label', 'Abrir menu');
-        });
+        menuOverlay?.addEventListener('click', fecharMenu);
     };
 
     if (document.readyState === 'loading') {
