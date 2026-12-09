@@ -1114,33 +1114,29 @@ border:1px solid #ccc;
   gap: 12px;
   margin-top: 15px;
 }
-
 .horarios-modal {
-  display: flex;
-  gap: 12px;
-  overflow: hidden;
-  flex: 1;
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 10px;
+    width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 10px 2px 14px;
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+
+    /* Oculta a barra de rolagem */
+    scrollbar-width: none;
 }
 
-.horarios-modal button {
-  min-width: 90px;
-  border: 1px solid #D2C2A1;
-  background: white;
-  color: #6B6E55;
-  border-radius: 14px;
-  padding: 14px 22px;
-  cursor: pointer;
-  transition: .3s;
-  font-family: 'Poppins';
+.horarios-modal::-webkit-scrollbar {
+    display: none;
 }
 
-.horarios-modal button.ativo {
-  background: rgba(200,170,114,0.15);
-  border: 2px solid #C8AA72;
-  color: #6B6E55;
-  font-weight: 700;
+.horarios-modal .horario-opcao {
+    flex: 0 0 auto;
+    white-space: nowrap;
 }
-
 .btn-seta-horario {
   width: 42px;
   height: 42px;
@@ -1153,10 +1149,6 @@ border:1px solid #ccc;
   transition: .3s;
 }
 
-.btn-seta-horario:hover {
-  background: #C8AA72;
-  color: white;
-}
 /* TÍTULO HORÁRIOS */
 
 .modal-conteudo h3 {
@@ -1802,4 +1794,537 @@ border:1px solid #ccc;
   .area-pagamento {
     padding: 12px;
   }
+}
+
+/* ==========================================
+   NOVO CALENDÁRIO SEMANAL DE AGENDAMENTO
+========================================== */
+
+.calendario-topo {
+  display: grid !important;
+  grid-template-columns: 40px minmax(0, 1fr) 40px !important;
+  align-items: center !important;
+  gap: 8px !important;
+  width: 100%;
+  max-width: 430px;
+  margin: 0 auto 14px !important;
+}
+
+.calendario-topo > button:not(.mes-seletor) {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 36px !important;
+  min-width: 36px !important;
+  height: 36px !important;
+  padding: 0 !important;
+  border: 1px solid #e9eade !important;
+  border-radius: 50% !important;
+  background: #fafaf7 !important;
+  color: #6b6e55 !important;
+  font-size: 14px !important;
+  cursor: pointer;
+  transition: .2s ease;
+}
+
+.calendario-topo > button:not(.mes-seletor):hover {
+  background: #6b6e55 !important;
+  border-color: #6b6e55 !important;
+  color: #fff !important;
+}
+
+.calendario-topo .mes-seletor {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 10px !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  height: 40px !important;
+  padding: 0 8px !important;
+  border: none !important;
+  border-radius: 10px !important;
+  background: transparent !important;
+  color: #575945 !important;
+  font-family: "Manrope", sans-serif !important;
+  font-size: 1.12rem !important;
+  font-weight: 800 !important;
+  box-shadow: none !important;
+  cursor: pointer;
+}
+
+.calendario-topo .mes-seletor i {
+  color: #b89055;
+  font-size: 11px;
+  transition: transform .2s ease;
+}
+
+.calendario-topo .mes-seletor:hover {
+  background: #f8f8f4 !important;
+}
+
+/* Cabeçalho dos dias da semana */
+
+.calendario-semana {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 5px;
+  width: 100%;
+  max-width: 430px;
+  margin: 0 auto 8px;
+  text-align: center;
+}
+
+.calendario-semana span {
+  padding: 7px 0;
+  color: #929486;
+  font-family: "Manrope", sans-serif;
+  font-size: .72rem;
+  font-weight: 700;
+}
+
+/* Grade semanal */
+
+.dias-modal.grade-mensal {
+  display: grid !important;
+  grid-template-columns: repeat(7, minmax(0, 1fr)) !important;
+  gap: 5px !important;
+  width: 100%;
+  max-width: 430px;
+  margin: 0 auto 25px !important;
+}
+
+/* Cada dia */
+
+.dias-modal.grade-mensal .dia-modal {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  height: auto !important;
+  aspect-ratio: 1 / 1;
+  padding: 0 !important;
+  border: 1px solid transparent !important;
+  border-radius: 50% !important;
+  background: transparent !important;
+  color: #4e5043 !important;
+  font-family: "Manrope", sans-serif !important;
+  font-size: .88rem !important;
+  font-weight: 600 !important;
+  cursor: pointer;
+  transition: background .18s, color .18s, border-color .18s;
+}
+
+.dias-modal.grade-mensal .dia-modal:hover:not(:disabled) {
+  background: #eff0e8 !important;
+  border-color: #e2e4d8 !important;
+}
+
+.dias-modal.grade-mensal .dia-modal.ativo {
+  background: #6b6e55 !important;
+  border-color: #6b6e55 !important;
+  color: #fff !important;
+  font-weight: 800 !important;
+  box-shadow: 0 4px 10px rgba(107, 110, 85, .2);
+}
+
+.dias-modal.grade-mensal .dia-modal:disabled {
+  background: transparent !important;
+  border-color: transparent !important;
+  color: #d0d1c9 !important;
+  opacity: 1 !important;
+  cursor: not-allowed !important;
+}
+
+.dias-modal.grade-mensal .dia-modal.domingo {
+  color: #d0d1c9 !important;
+}
+
+/* Seletor de mês sobreposto */
+
+.modal-conteudo {
+  position: relative;
+}
+
+.seletor-mes-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 30;
+  display: none;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 100px 20px 20px;
+  background: rgba(35, 36, 29, .22);
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+  border-radius: 28px;
+}
+
+.seletor-mes-box {
+  width: 100%;
+  max-width: 390px;
+  padding: 22px;
+  border: 1px solid rgba(201, 168, 106, .3);
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: 0 15px 45px rgba(0, 0, 0, .14);
+  animation: aparecerSeletor .2s ease;
+}
+
+@keyframes aparecerSeletor {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.seletor-mes-topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.seletor-mes-topo strong {
+  color: #575945;
+  font-family: "Manrope", sans-serif;
+  font-size: 1.05rem;
+  font-weight: 800;
+}
+
+.seletor-mes-topo button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border: 1px solid #e9eade;
+  border-radius: 50%;
+  background: #fafaf7;
+  color: #6b6e55;
+  cursor: pointer;
+  transition: .2s ease;
+}
+
+.seletor-mes-topo button:hover {
+  background: #6b6e55;
+  border-color: #6b6e55;
+  color: #fff;
+}
+
+.lista-meses {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 9px;
+}
+
+.lista-meses .mes-opcao {
+  padding: 12px 5px;
+  border: 1px solid #e8e9df;
+  border-radius: 10px;
+  background: #fff;
+  color: #62654f;
+  font-family: "Manrope", sans-serif;
+  font-size: .85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: .2s ease;
+}
+
+.lista-meses .mes-opcao:hover:not(:disabled) {
+  background: #f1f3ea;
+  border-color: #c9a86a;
+}
+
+.lista-meses .mes-opcao.ativo {
+  background: #6b6e55;
+  border-color: #6b6e55;
+  color: #fff;
+}
+
+.lista-meses .mes-opcao:disabled {
+  color: #c9c9c1;
+  background: #f8f8f6;
+  cursor: not-allowed;
+}
+
+/* Responsividade */
+
+@media (max-width: 768px) {
+  .calendario-topo {
+    max-width: 100%;
+    grid-template-columns: 36px minmax(0, 1fr) 36px !important;
+  }
+
+  .calendario-topo .mes-seletor {
+    font-size: 1rem !important;
+  }
+
+  .calendario-semana,
+  .dias-modal.grade-mensal {
+    max-width: 100%;
+    gap: 3px !important;
+  }
+
+  .calendario-semana span {
+    font-size: .66rem;
+  }
+
+  .dias-modal.grade-mensal .dia-modal {
+    font-size: .8rem !important;
+  }
+
+  .seletor-mes-overlay {
+    padding: 85px 14px 15px;
+    border-radius: 22px;
+  }
+
+  .seletor-mes-box {
+    padding: 18px;
+  }
+}
+
+@media (max-width: 380px) {
+  .calendario-semana span {
+    font-size: .61rem;
+  }
+
+  .dias-modal.grade-mensal .dia-modal {
+    font-size: .74rem !important;
+  }
+
+  .lista-meses {
+    gap: 7px;
+  }
+
+  .lista-meses .mes-opcao {
+    font-size: .78rem;
+    padding: 10px 3px;
+  }
+}
+
+
+/* =========================================
+   HORÁRIOS EM LINHA HORIZONTAL
+========================================= */
+
+.horarios-modal {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 10px;
+    width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 10px 2px 14px;
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    cursor: grab;
+}
+
+.horarios-modal::-webkit-scrollbar {
+    display: none;
+}
+
+.horarios-modal .horario-opcao {
+    flex: 0 0 auto;
+    white-space: nowrap;
+}
+
+/* =========================================
+   RESUMO DO HORÁRIO
+========================================= */
+
+.resumo-horario-selecionado {
+    margin-top: 20px;
+    padding: 18px;
+    background: #f7f7f3;
+    border: 1px solid #e5e5dc;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.resumo-horario-titulo {
+    color: #6B6E55;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.resumo-horario-selecionado > strong {
+    color: #333;
+    font-size: 16px;
+}
+
+.resumo-horario-detalhes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.resumo-horario-detalhes span,
+.resumo-horario-procedimento {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    color: #555;
+    font-size: 14px;
+}
+
+.resumo-horario-detalhes i,
+.resumo-horario-procedimento i {
+    color: #6B6E55;
+}
+
+.resumo-horario-procedimento {
+    padding-top: 10px;
+    border-top: 1px solid #e5e5dc;
+}
+
+/* =========================================
+   BOTÃO CONTINUAR
+========================================= */
+
+#btnContinuarHorario:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+@media (max-width: 480px) {
+    .resumo-horario-selecionado {
+        padding: 15px;
+    }
+
+    .resumo-horario-detalhes {
+        gap: 10px;
+    }
+}
+
+
+/* =========================================
+   BOTÕES DE HORÁRIOS - ESTILO PREMIUM
+========================================= */
+
+/* Faixa horizontal dos horários */
+.horarios-modal {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 12px;
+
+    width: 100%;
+    min-width: 0;
+
+    padding: 14px 4px 18px;
+
+    overflow-x: auto;
+    overflow-y: hidden;
+
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+
+    scrollbar-width: none;
+    cursor: grab;
+}
+
+.horarios-modal::-webkit-scrollbar {
+    display: none;
+}
+
+/* Botão individual */
+.horarios-modal .horario-opcao {
+    flex: 0 0 auto;
+
+    min-width: 88px;
+    padding: 13px 20px;
+
+    border: 1px solid #deded2;
+    border-radius: 14px;
+
+    background: #ffffff;
+    color: #6B6E55;
+
+    font-family: "Poppins", sans-serif;
+    font-size: 0.95rem;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+
+    cursor: pointer;
+
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.035);
+
+    transition:
+        background 0.25s ease,
+        color 0.25s ease,
+        border-color 0.25s ease,
+        transform 0.25s ease,
+        box-shadow 0.25s ease;
+
+    white-space: nowrap;
+}
+
+/* Passar o mouse */
+.horarios-modal .horario-opcao:hover {
+    background: #f4f3ed;
+    border-color: #C9A86A;
+    color: #575945;
+
+    transform: translateY(-2px);
+
+    box-shadow: 0 6px 14px rgba(107, 110, 85, 0.10);
+}
+
+/* Horário selecionado */
+.horarios-modal .horario-opcao.ativo {
+    background: #6B6E55;
+    border: 1px solid #6B6E55;
+
+    color: #ffffff;
+
+    font-weight: 700;
+
+    box-shadow: 0 5px 14px rgba(107, 110, 85, 0.22);
+
+    transform: translateY(-2px);
+}
+
+/* Efeito ao clicar */
+.horarios-modal .horario-opcao:active {
+    transform: scale(0.96);
+}
+
+/* Acessibilidade pelo teclado */
+.horarios-modal .horario-opcao:focus-visible {
+    outline: 2px solid #C9A86A;
+    outline-offset: 3px;
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+    .horarios-modal {
+        gap: 9px;
+        padding: 12px 3px 16px;
+    }
+
+    .horarios-modal .horario-opcao {
+        min-width: 82px;
+        padding: 12px 17px;
+        font-size: 0.88rem;
+        border-radius: 12px;
+    }
+}
+
+@media (max-width: 380px) {
+    .horarios-modal .horario-opcao {
+        min-width: 76px;
+        padding: 11px 14px;
+        font-size: 0.84rem;
+    }
 }
